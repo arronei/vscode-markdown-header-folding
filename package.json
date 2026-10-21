@@ -1,0 +1,230 @@
+{
+  "name": "markdown-header-folding",
+  "displayName": "Markdown Header Folding",
+  "description": "Fold and unfold sections of the Markdown preview at every heading level, like folding in the editor.",
+  "version": "0.1.0",
+  "publisher": "arronei",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "homepage": "https://github.com/arronei/vscode-markdown-header-folding#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arronei/vscode-markdown-header-folding.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arronei/vscode-markdown-header-folding/issues"
+  },
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "preview",
+    "folding",
+    "fold",
+    "collapse",
+    "headings",
+    "sections"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "markdown.previewScripts": [
+      "./media/preview.js"
+    ],
+    "markdown.previewStyles": [
+      "./media/preview.css"
+    ],
+    "markdown.markdownItPlugins": true,
+    "commands": [
+      {
+        "command": "markdownHeaderFolding.foldAll",
+        "title": "Fold All Headings",
+        "category": "Markdown Header Folding"
+      },
+      {
+        "command": "markdownHeaderFolding.unfoldAll",
+        "title": "Unfold All Headings",
+        "category": "Markdown Header Folding"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel1",
+        "title": "Fold Level 1 (#)",
+        "category": "Markdown Header Folding"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel2",
+        "title": "Fold Level 2 (##)",
+        "category": "Markdown Header Folding"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel3",
+        "title": "Fold Level 3 (###)",
+        "category": "Markdown Header Folding"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel4",
+        "title": "Fold Level 4 (####)",
+        "category": "Markdown Header Folding"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel5",
+        "title": "Fold Level 5 (#####)",
+        "category": "Markdown Header Folding"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel6",
+        "title": "Fold Level 6 (######)",
+        "category": "Markdown Header Folding"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "markdownHeaderFolding.foldLevel",
+        "label": "Fold Level"
+      }
+    ],
+    "menus": {
+      "webview/context": [
+        {
+          "command": "markdownHeaderFolding.foldAll",
+          "when": "webviewId == 'markdown.preview' || webviewId == 'vscode.markdown.preview.editor'",
+          "group": "markdownHeaderFolding@1"
+        },
+        {
+          "command": "markdownHeaderFolding.unfoldAll",
+          "when": "webviewId == 'markdown.preview' || webviewId == 'vscode.markdown.preview.editor'",
+          "group": "markdownHeaderFolding@2"
+        },
+        {
+          "submenu": "markdownHeaderFolding.foldLevel",
+          "when": "webviewId == 'markdown.preview' || webviewId == 'vscode.markdown.preview.editor'",
+          "group": "markdownHeaderFolding@3"
+        }
+      ],
+      "markdownHeaderFolding.foldLevel": [
+        {
+          "command": "markdownHeaderFolding.foldLevel1",
+          "group": "levels@1"
+        },
+        {
+          "command": "markdownHeaderFolding.foldLevel2",
+          "group": "levels@2"
+        },
+        {
+          "command": "markdownHeaderFolding.foldLevel3",
+          "group": "levels@3"
+        },
+        {
+          "command": "markdownHeaderFolding.foldLevel4",
+          "group": "levels@4"
+        },
+        {
+          "command": "markdownHeaderFolding.foldLevel5",
+          "group": "levels@5"
+        },
+        {
+          "command": "markdownHeaderFolding.foldLevel6",
+          "group": "levels@6"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "markdownHeaderFolding.foldAll",
+          "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor' || editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
+        },
+        {
+          "command": "markdownHeaderFolding.unfoldAll",
+          "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor' || editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
+        },
+        {
+          "command": "markdownHeaderFolding.foldLevel1",
+          "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor' || editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
+        },
+        {
+          "command": "markdownHeaderFolding.foldLevel2",
+          "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor' || editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
+        },
+        {
+          "command": "markdownHeaderFolding.foldLevel3",
+          "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor' || editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
+        },
+        {
+          "command": "markdownHeaderFolding.foldLevel4",
+          "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor' || editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
+        },
+        {
+          "command": "markdownHeaderFolding.foldLevel5",
+          "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor' || editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
+        },
+        {
+          "command": "markdownHeaderFolding.foldLevel6",
+          "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor' || editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "markdownHeaderFolding.foldAll",
+        "key": "ctrl+k ctrl+0",
+        "mac": "cmd+k cmd+0",
+        "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor'"
+      },
+      {
+        "command": "markdownHeaderFolding.unfoldAll",
+        "key": "ctrl+k ctrl+j",
+        "mac": "cmd+k cmd+j",
+        "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor'"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel1",
+        "key": "ctrl+k ctrl+1",
+        "mac": "cmd+k cmd+1",
+        "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor'"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel2",
+        "key": "ctrl+k ctrl+2",
+        "mac": "cmd+k cmd+2",
+        "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor'"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel3",
+        "key": "ctrl+k ctrl+3",
+        "mac": "cmd+k cmd+3",
+        "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor'"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel4",
+        "key": "ctrl+k ctrl+4",
+        "mac": "cmd+k cmd+4",
+        "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor'"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel5",
+        "key": "ctrl+k ctrl+5",
+        "mac": "cmd+k cmd+5",
+        "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor'"
+      },
+      {
+        "command": "markdownHeaderFolding.foldLevel6",
+        "key": "ctrl+k ctrl+6",
+        "mac": "cmd+k cmd+6",
+        "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor'"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/unit/*.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 test/e2e/*.test.mjs",
+    "package": "npx -y @vscode/vsce@4 package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^3.1.0",
+    "markdown-it": "^15.0.3",
+    "playwright": "^1.64.1"
+  }
+}

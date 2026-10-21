@@ -1,0 +1,147 @@
+/* Markdown Header Folding: fold controls in VS Code's Markdown preview. */
+
+.markdown-body > .mdhf-heading {
+	position: relative;
+}
+
+/* The chevron sits in the page's left gutter, clear of the preview's 3px current-line bar at -12px.
+   Its `top` centers it on the heading's first line (headings use line-height 1.25). */
+.mdhf-toggle {
+	position: absolute;
+	inset-inline-start: -34px;
+	top: calc(0.625em - 10px);
+	box-sizing: border-box;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	color: var(--vscode-editorGutter-foldingControlForeground, var(--vscode-foreground, currentColor));
+	font-size: inherit;
+	line-height: 0;
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity 0.1s ease-in-out;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.mdhf-toggle::before {
+	content: "";
+	position: absolute;
+	inset: 2px;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+	/* expanded: pointing down */
+	transform: rotate(90deg);
+	transition: transform 0.1s ease-in-out;
+}
+
+/* folded: pointing at the text */
+.mdhf-folded > .mdhf-toggle::before {
+	transform: none;
+}
+
+.mdhf-folded:dir(rtl) > .mdhf-toggle::before {
+	transform: scaleX(-1);
+}
+
+/* Like the editor's folding gutter: show on hover, and always for folded headings. */
+.mdhf-heading:hover > .mdhf-toggle,
+.mdhf-folded > .mdhf-toggle,
+.mdhf-toggle:focus-visible {
+	opacity: 1;
+}
+
+.mdhf-toggle:hover {
+	background-color: var(--vscode-toolbar-hoverBackground, rgba(128, 128, 128, 0.2));
+}
+
+.mdhf-toggle:focus {
+	outline: none;
+}
+
+.mdhf-toggle:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+	outline-offset: -1px;
+}
+
+.vscode-high-contrast .mdhf-toggle:hover {
+	outline: 1px dashed var(--vscode-contrastActiveBorder);
+	outline-offset: -1px;
+}
+
+.mdhf-empty > .mdhf-toggle {
+	display: none;
+}
+
+/* The ⋯ after a folded heading, like the editor's folded-line placeholder. Click to unfold. */
+.mdhf-ellipsis {
+	display: inline-block;
+	margin-inline-start: 0.5em;
+	padding: 0 0.4em;
+	border-radius: 4px;
+	vertical-align: middle;
+	font-size: var(--markdown-font-size, 14px);
+	font-weight: normal;
+	line-height: 1.5;
+	color: var(--vscode-editor-foldPlaceholderForeground, var(--vscode-descriptionForeground, inherit));
+	background-color: var(--vscode-editor-foldBackground, rgba(128, 128, 128, 0.2));
+	cursor: pointer;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.mdhf-ellipsis::before {
+	content: "\22EF";
+}
+
+.mdhf-ellipsis:hover {
+	color: var(--vscode-foreground, inherit);
+}
+
+/* Folded content. It stays in the layout at zero height, stacked at its heading, so the preview's scroll
+   sync still finds every source line: lines in a folded section map to the folded heading. */
+.markdown-body > .mdhf-hidden {
+	display: block !important;
+	position: relative !important;
+	top: calc(-1 * var(--mdhf-lift, 0px)) !important;
+	height: 0 !important;
+	min-height: 0 !important;
+	max-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	outline: 0 !important;
+	overflow: hidden !important;
+	pointer-events: none !important;
+}
+
+/* hidden="until-found" already keeps the content from rendering (and lets Find still search it).
+   Browsers without it get visibility: hidden. */
+.markdown-body > .mdhf-hidden:not([hidden]) {
+	visibility: hidden !important;
+}
+
+.markdown-body > .mdhf-hidden * {
+	position: absolute !important;
+	top: 0 !important;
+	left: 0 !important;
+	height: 0 !important;
+	min-height: 0 !important;
+	max-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	overflow: hidden !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mdhf-toggle,
+	.mdhf-toggle::before {
+		transition: none;
+	}
+}

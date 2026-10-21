@@ -1,0 +1,12 @@
+{
+	// F5: a VS Code window with this extension loaded, opened on the test fixtures.
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Run Extension",
+			"type": "extensionHost",
+			"request": "launch",
+			"args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}/test/fixtures"]
+		}
+	]
+}

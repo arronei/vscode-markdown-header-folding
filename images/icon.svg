@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="26" fill="#F4F6F8"/>
+  <rect x="12" y="12" width="104" height="104" rx="12" fill="#1A2B34"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- an open section -->
+    <path d="M23 28 L29 34 L35 28" stroke="#F4F6F8" stroke-width="4"/>
+    <path d="M44 31 H100" stroke="#56B3B4" stroke-width="7"/>
+    <path d="M44 45 H92 M44 55 H82" stroke="#4D616E" stroke-width="4"/>
+    <!-- an open section inside it -->
+    <path d="M45 67 L51 73 L57 67" stroke="#F4F6F8" stroke-width="4"/>
+    <path d="M66 70 H100" stroke="#F7BA3E" stroke-width="7"/>
+    <path d="M66 84 H94" stroke="#4D616E" stroke-width="4"/>
+    <!-- a folded section -->
+    <path d="M26 95 L32 101 L26 107" stroke="#F4F6F8" stroke-width="4"/>
+    <path d="M44 101 H70" stroke="#EA5E5E" stroke-width="7"/>
+  </g>
+  <rect x="78" y="94" width="24" height="14" rx="4" fill="#4D616E"/>
+  <g fill="#F4F6F8">
+    <circle cx="84" cy="101" r="2"/>
+    <circle cx="90" cy="101" r="2"/>
+    <circle cx="96" cy="101" r="2"/>
+  </g>
+</svg>

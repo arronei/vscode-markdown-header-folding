@@ -61,7 +61,17 @@ code --install-extension markdown-header-folding-0.1.0.vsix --force
 
 CI runs the tests, and when there's no GitHub Release for the version yet, publishes it: to the VS Code Marketplace first, then as a GitHub Release (tag `v<version>`) with the `.vsix` attached and that version's changelog section as its notes. If publishing fails, no release is made, so the next run tries again. CI never commits.
 
-One-time setup: add a `VSCE_PAT` repository secret (**Settings → Secrets and variables → Actions**), a Marketplace personal access token for publisher `arronei` with the **Marketplace → Manage** scope. Until it's set, the release job only warns. After adding it, run the workflow from **Actions → CI → Run workflow**.
+One-time setup: CI signs in to the Marketplace with [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension), so there is no token to store or renew. On the [publisher page](https://marketplace.visualstudio.com/manage/publishers/arronei), open **Trusted Publishing**, expand **Create** and enter:
+
+| Field | Value |
+|---|---|
+| Policy name | `vscode-markdown-header-folding` |
+| Repository owner | `arronei` |
+| Repository name | `vscode-markdown-header-folding` |
+| Workflow filename | `ci.yml` |
+| Environment | leave empty |
+
+If the policy is missing or wrong, publishing fails: fix it, then run the workflow from **Actions → CI → Run workflow**.
 
 ## How it works
 

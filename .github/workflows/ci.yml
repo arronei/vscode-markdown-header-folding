@@ -2,8 +2,8 @@
 # On main, when package.json's version has no GitHub Release yet, it then publishes that version: the .vsix
 # goes to the VS Code Marketplace first, then to a new GitHub Release (tag vX.Y.Z) with that version's notes
 # from CHANGELOG.md. CI never commits.
-# One-time setup: a VSCE_PAT repository secret (a Marketplace personal access token for publisher arronei).
-# Until it's set, the release job only warns; add it and use "Run workflow" to publish.
+# One-time setup: a Trusted Publishing policy for this repository and ci.yml, on the Marketplace's publisher
+# page (docs/development.md). There is no token to store or renew.
 name: CI
 
 on:
@@ -40,7 +40,8 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # the GitHub Release
+      id-token: write # Marketplace Trusted Publishing
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -49,21 +50,19 @@ jobs:
       - name: Publish the version if it's new
         env:
           GH_TOKEN: ${{ github.token }}
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: |
           v=$(node -p "require('./package.json').version")
           if gh release view "v$v" >/dev/null 2>&1; then
             echo "v$v is already released."
             exit 0
           fi
-          if [ -z "$VSCE_PAT" ]; then
-            echo "::warning::v$v isn't published: add the VSCE_PAT repository secret, then run this workflow again (Actions → CI → Run workflow)."
-            exit 0
-          fi
           vsix="markdown-header-folding-$v.vsix"
           npx -y @vscode/vsce@4 package --no-dependencies --out "$vsix"
           # Marketplace first: if it fails, no release is made and the next run retries
-          npx -y @vscode/vsce@4 publish --packagePath "$vsix" --skip-duplicate
+          if ! npx -y @vscode/vsce@4 publish --oidc --packagePath "$vsix" --skip-duplicate; then
+            echo "::error::v$v wasn't published. If the Marketplace refused the sign-in, check the Trusted Publishing policy (docs/development.md), then use Run workflow to try again."
+            exit 1
+          fi
           # This version's section of CHANGELOG.md, then install notes
           node -e "
             const text = require('fs').readFileSync('CHANGELOG.md', 'utf8');
